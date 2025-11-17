@@ -1,7 +1,11 @@
+import { Button } from "@/components/ui/button.tsx";
+
 function App() {
   return (
     <>
-      <h1>Hola Mundo</h1>
+      <h1 className="text-3xl font-bold underline">Hola Mundo</h1>
+
+      <Button variant="default">Click me</Button>
     </>
   )
 }
