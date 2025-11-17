@@ -1,11 +1,9 @@
-import { Button } from "@/components/ui/button.tsx";
+import { AuthLayout } from "@/auth/layout/AuthLayout.tsx";
 
 function App() {
   return (
     <>
-      <h1 className="text-3xl font-bold underline">Hola Mundo</h1>
-
-      <Button variant="default">Click me</Button>
+      <AuthLayout />
     </>
   )
 }
