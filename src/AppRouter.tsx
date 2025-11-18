@@ -12,7 +12,9 @@ const ChatLayout = lazy( async() => {
   return import("./chat/layout/ChatLayout")
 });
 
-import ChatPage from "@/chat/pages/ChatPage";
+const ChatPage = lazy( async() => {
+  return import("./chat/pages/ChatPage")
+});
 
 export const AppRouter = () => {
   return (
