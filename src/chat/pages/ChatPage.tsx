@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Copy, Download, ThumbsUp, ThumbsDown, Send } from "lucide-react"
+import { useParams } from "react-router";
 
 interface Message {
   role: "agent" | "user"
@@ -11,6 +12,9 @@ interface Message {
 }
 
 export default function ChatPage() {
+  const { clientId } = useParams();
+  console.log(clientId);
+
   const [input, setInput] = useState("")
   const [messages] = useState<Message[]>([
     {
@@ -40,7 +44,7 @@ export default function ChatPage() {
               {message.role === "agent" ? (
                 // Agent message - left aligned
                 <div className="flex gap-2 max-w-[80%]">
-                  <div className="h-8 w-8 rounded-full bg-primary flex-shrink-0" />
+                  <div className="h-8 w-8 rounded-full bg-primary flex-shrink-0"/>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium">NexTalk</span>
@@ -51,16 +55,16 @@ export default function ChatPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <Copy className="h-4 w-4" />
+                        <Copy className="h-4 w-4"/>
                       </Button>
                       <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <Download className="h-4 w-4" />
+                        <Download className="h-4 w-4"/>
                       </Button>
                       <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <ThumbsUp className="h-4 w-4" />
+                        <ThumbsUp className="h-4 w-4"/>
                       </Button>
                       <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <ThumbsDown className="h-4 w-4" />
+                        <ThumbsDown className="h-4 w-4"/>
                       </Button>
                     </div>
                   </div>
@@ -90,7 +94,7 @@ export default function ChatPage() {
             className="min-h-[44px] h-[44px] resize-none py-3"
           />
           <Button className="h-[44px] px-4 flex items-center gap-2">
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4"/>
             <span>Send</span>
           </Button>
         </div>
