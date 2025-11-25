@@ -4,9 +4,7 @@ import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 import { ContactList } from "@/chat/components/ContactList.tsx";
-import { ContactInfo } from "@/chat/components/ContactInfo.tsx";
 import { NoContactSelected } from "@/chat/components/NoContactSelected.tsx";
-import { ContactInfoSkeleton } from "@/chat/components/ContactInfoSkeleton.tsx";
 
 export default function ChatLayout() {
   return (
