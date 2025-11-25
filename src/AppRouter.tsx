@@ -16,6 +16,10 @@ const ChatPage = lazy( async() => {
   return import("./chat/pages/ChatPage")
 });
 
+const NoChatSelectedPage = lazy( async() => {
+  return import("./chat/pages/NoChatSelectedPage")
+});
+
 export const AppRouter = () => {
   return (
     <BrowserRouter>
@@ -34,7 +38,8 @@ export const AppRouter = () => {
             <ChatLayout/>
           </Suspense>
         }>
-          <Route index element={<ChatPage />}/>
+          <Route index element={<NoChatSelectedPage />}/>
+          <Route path="/chat/:clientId" element={<ChatPage />}/>
         </Route>
 
         <Route path="/" element={<Navigate to="/auth" />}></Route>
