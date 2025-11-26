@@ -3,8 +3,9 @@ import { X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
-import { ContactList } from "@/chat/components/ContactList.tsx";
-import { NoContactSelected } from "@/chat/components/NoContactSelected.tsx";
+import { ContactList } from "@/chat/components/ContactList";
+import { NoContactSelected } from "@/chat/components/contact-details/NoContactSelected";
+import { ContactDetails } from "@/chat/components/contact-details/ContactDetails";
 
 export default function ChatLayout() {
   return (
@@ -47,8 +48,9 @@ export default function ChatLayout() {
             <h2 className="font-medium">Contact details</h2>
           </div>
           {/*<ContactInfo />*/}
-          <NoContactSelected/>
+          {/*<NoContactSelected/>*/}
           {/*<ContactInfoSkeleton/>*/}
+          <ContactDetails/>
         </div>
       </div>
     </div>
