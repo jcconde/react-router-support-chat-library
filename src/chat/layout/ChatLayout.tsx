@@ -1,13 +1,22 @@
-import { Link, Outlet } from "react-router";
-import { X } from "lucide-react"
+import { Link, Outlet, useNavigate } from "react-router";
+import { LogOut, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
 import { ContactList } from "@/chat/components/ContactList";
-import { NoContactSelected } from "@/chat/components/contact-details/NoContactSelected";
 import { ContactDetails } from "@/chat/components/contact-details/ContactDetails";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function ChatLayout() {
+
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const onLogout = () => {
+    localStorage.removeItem('token');
+    queryClient.invalidateQueries({ queryKey: ['user']});
+    navigate('/auth', {replace: true});
+  };
+
   return (
     <div className="flex h-screen bg-background">
       {/* Sidebar */}
@@ -21,6 +30,16 @@ export default function ChatLayout() {
           </div>
         </div>
         <ContactList/>
+
+        <div className="p-4 border-t">
+          <Button
+            onClick={onLogout}
+            variant="ghost" size="sm" className="w-full cursor-pointer">
+            <LogOut className="h-4 w-4"/>
+            Logout
+          </Button>
+        </div>
+
       </div>
 
       {/* Main Content */}
